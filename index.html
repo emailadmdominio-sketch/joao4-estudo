@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>João 4 — A mulher samaritana</title>
+  <style>
+    :root {
+      --black: #020406;
+      --white: #ffffff;
+      --soft-blue: #b9e6f2;
+      --soft-blue-2: #dff6fb;
+      --deep-blue: #0b3a4a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 22px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(to bottom, rgba(210,247,255,.92), rgba(119,203,224,.72) 32%, rgba(6,34,47,.95) 100%),
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,.9), rgba(185,230,242,.25) 38%, rgba(0,0,0,0) 70%);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto -10%;
+      height: 52%;
+      background:
+        radial-gradient(ellipse at center, rgba(255,255,255,.82), rgba(255,255,255,.16) 34%, transparent 68%),
+        repeating-radial-gradient(ellipse at center, rgba(255,255,255,.22) 0 2px, transparent 3px 18px);
+      opacity: .76;
+      transform: perspective(650px) rotateX(66deg);
+      filter: blur(.2px);
+      animation: waterMove 8s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent, rgba(255,255,255,.14), transparent 42%),
+        radial-gradient(circle at 24% 22%, rgba(255,255,255,.28), transparent 18%),
+        radial-gradient(circle at 78% 10%, rgba(255,255,255,.18), transparent 16%);
+      mix-blend-mode: screen;
+      opacity: .6;
+      animation: shimmer 7s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes waterMove {
+      0%, 100% { transform: perspective(650px) rotateX(66deg) translateY(0); }
+      50% { transform: perspective(650px) rotateX(66deg) translateY(18px); }
+    }
+
+    @keyframes shimmer {
+      0%, 100% { transform: translateX(-2%); opacity: .42; }
+      50% { transform: translateX(2%); opacity: .72; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(.92); opacity: .45; }
+      50% { transform: scale(1.08); opacity: .8; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(223,246,251,.2);
+      background: rgba(255,255,255,.055);
+      color: rgba(223,246,251,.78);
+      padding: 10px 18px;
+      border-radius: 999px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      font-size: 11px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-size: clamp(52px, 10vw, 110px);
+      line-height: .92;
+      letter-spacing: -0.06em;
+      font-weight: 650;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 28px auto 0;
+      color: rgba(255,255,255,.68);
+      font-size: clamp(18px, 2vw, 25px);
+      line-height: 1.55;
+    }
+
+    .scroll {
+      margin-top: 54px;
+      color: rgba(223,246,251,.78);
+      font-size: 14px;
+      animation: float 1.7s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(34px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .well {
+      position: relative;
+      padding: 120px 20px 150px;
+      background:
+        radial-gradient(circle at 20% 8%, rgba(220,249,255,.22), transparent 24%),
+        radial-gradient(circle at 82% 24%, rgba(185,230,242,.14), transparent 28%),
+        radial-gradient(circle at 50% 70%, rgba(81,169,196,.11), transparent 40%),
+        linear-gradient(to bottom, #0a4156 0%, #062536 28%, #041620 58%, #031018 82%, #071017 100%);
+      overflow: hidden;
+    }
+
+    .well::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 25% 18%, rgba(255,255,255,.10), transparent 28%),
+        radial-gradient(ellipse at 72% 38%, rgba(185,230,242,.09), transparent 30%),
+        radial-gradient(ellipse at 48% 70%, rgba(255,255,255,.055), transparent 34%);
+      mix-blend-mode: screen;
+      opacity: .62;
+      animation: underwaterGlow 10s ease-in-out infinite;
+    }
+
+    .wave {
+      position: absolute;
+      left: -10%;
+      width: 120%;
+      height: 120px;
+      border-radius: 50%;
+      border-top: 1px solid rgba(223,246,251,.10);
+      opacity: .36;
+      animation: softWave 8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wave.one { top: 18%; animation-delay: 0s; }
+    .wave.two { top: 43%; animation-delay: 1.5s; opacity: .28; }
+    .wave.three { top: 66%; animation-delay: 3s; opacity: .22; }
+
+    @keyframes underwaterGlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .48; }
+      50% { transform: translate3d(0, 24px, 0) scale(1.04); opacity: .68; }
+    }
+
+    @keyframes softWave {
+      0%, 100% { transform: translateX(-2%) translateY(0) scaleY(.7); }
+      50% { transform: translateX(2%) translateY(16px) scaleY(1); }
+    }
+
+    .bubble {
+      position: absolute;
+      width: var(--size);
+      height: var(--size);
+      left: var(--left);
+      top: var(--top);
+      border-radius: 50%;
+      border: 1px solid rgba(223,246,251,.22);
+      background: rgba(255,255,255,.035);
+      box-shadow: inset 0 0 12px rgba(255,255,255,.10);
+      animation: bubbleRise var(--duration) ease-in-out infinite;
+      opacity: .48;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes bubbleRise {
+      0% { transform: translateY(80px) scale(.86); opacity: 0; }
+      20% { opacity: .45; }
+      100% { transform: translateY(-240px) scale(1.14); opacity: 0; }
+    }
+
+    .well::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(223,246,251,.28), rgba(223,246,251,.08), transparent);
+      z-index: 1;
+    }
+
+    .intro-section {
+      max-width: 850px;
+      margin: 0 auto 90px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro-section span {
+      display: block;
+      color: rgba(223,246,251,.55);
+      text-transform: uppercase;
+      letter-spacing: .35em;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .intro-section h2 {
+      font-size: clamp(32px, 6vw, 58px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-weight: 650;
+    }
+
+    .cards {
+      max-width: 1060px;
+      margin: auto;
+      display: grid;
+      gap: 56px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.036);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: clamp(26px, 4vw, 46px);
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(38px);
+      transition: .8s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:nth-child(even) {
+      margin-left: 80px;
+    }
+
+    .card:nth-child(odd) {
+      margin-right: 80px;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(185,230,242,.10);
+      filter: blur(44px);
+      top: -90px;
+      right: -90px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(223,246,251,.26);
+      color: var(--soft-blue-2);
+      background: rgba(223,246,251,.09);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      color: rgba(223,246,251,.88);
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .card p {
+      color: rgba(255,255,255,.80);
+      font-size: clamp(18px, 2.2vw, 25px);
+      line-height: 1.65;
+      white-space: pre-line;
+      position: relative;
+      z-index: 2;
+    }
+
+    .water {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 22px;
+      background:
+        radial-gradient(circle at 30% 18%, rgba(223,246,251,.22), transparent 26%),
+        radial-gradient(circle at 78% 28%, rgba(185,230,242,.14), transparent 24%),
+        linear-gradient(to bottom, #071117 0%, rgba(9,55,75,.88) 44%, #396b75 72%, #cdb98f 100%);
+      color: #050505;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .water::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -8% -10%;
+      height: 42%;
+      background:
+        radial-gradient(ellipse at center, rgba(244,230,196,.86), rgba(205,185,143,.78) 42%, transparent 76%),
+        repeating-linear-gradient(8deg, rgba(255,255,255,.18) 0 2px, transparent 3px 18px);
+      filter: blur(.2px);
+    }
+
+    .water-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .drop {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 30px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(11,58,74,.18);
+      box-shadow: 0 24px 70px rgba(11,58,74,.18);
+      color: #0b5d78;
+      font-size: 32px;
+    }
+
+    .water small {
+      display: block;
+      color: rgba(11,58,74,.72);
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      font-size: 12px;
+    }
+
+    .water h2 {
+      font-size: clamp(42px, 8vw, 82px);
+      line-height: .98;
+      letter-spacing: -0.06em;
+      font-weight: 680;
+    }
+
+    .water p {
+      margin: 28px auto 0;
+      max-width: 780px;
+      color: rgba(0,0,0,.62);
+      font-size: clamp(18px, 2.2vw, 25px);
+      line-height: 1.55;
+    }
+
+    .video {
+      background: #fff;
+      color: #050505;
+      padding: 100px 20px 130px;
+    }
+
+    .video-box {
+      max-width: 1000px;
+      margin: auto;
+      border-radius: 34px;
+      background: #effbff;
+      border: 1px solid rgba(0,0,0,.08);
+      padding: clamp(30px, 5vw, 56px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 34px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.08);
+    }
+
+    .video-box small {
+      color: rgba(11,58,74,.68);
+      text-transform: uppercase;
+      letter-spacing: .28em;
+      font-size: 12px;
+    }
+
+    .video-box h2 {
+      margin-top: 18px;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .video-box p {
+      margin-top: 18px;
+      color: rgba(0,0,0,.62);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .btn {
+      flex-shrink: 0;
+      background: #050505;
+      color: #fff;
+      text-decoration: none;
+      padding: 18px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: .3s ease;
+    }
+
+    .btn:hover {
+      background: var(--deep-blue);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 760px) {
+      .card:nth-child(even),
+      .card:nth-child(odd) {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .video-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="tag">João 4</div>
+      <h1>A mulher<br />samaritana</h1>
+      <div class="scroll">desça para entrar na história<br />↓</div>
+    </div>
+  </section>
+
+  <section class="well">
+    <span class="bubble" style="--size: 18px; --left: 8%; --top: 12%; --duration: 8s;"></span>
+    <span class="bubble" style="--size: 10px; --left: 18%; --top: 38%; --duration: 10s;"></span>
+    <span class="bubble" style="--size: 24px; --left: 86%; --top: 22%; --duration: 11s;"></span>
+    <span class="bubble" style="--size: 14px; --left: 74%; --top: 55%; --duration: 9s;"></span>
+    <span class="bubble" style="--size: 9px; --left: 42%; --top: 68%; --duration: 12s;"></span>
+    <span class="bubble" style="--size: 20px; --left: 12%; --top: 82%; --duration: 10s;"></span>
+    <span class="bubble" style="--size: 12px; --left: 92%; --top: 78%; --duration: 13s;"></span>
+
+    <span class="wave one"></span>
+    <span class="wave two"></span>
+    <span class="wave three"></span>
+
+    <div class="cards">
+      <article class="card"><div class="card-head"><div class="number">01</div><h3>Introdução</h3></div><p>João 4 narra o encontro transformador de Jesus com a mulher samaritana, no poço de jacó. Esse encontro desafia barreiras culturais e religiosas, revelando a universalidade da graça de Deus.</p></article>
+
+      <article class="card"><div class="card-head"><div class="number">02</div><h3>João 4:1</h3></div><p>4:1 Inicia marcando um ponto de transição, marcando o fim de um período de ministério intenso na judeia e o início de uma nova fase</p></article>
+
+      <article class="card"><div class="card-head"><div class="number">03</div><h3>João 3:26-30</h3></div><p>Em João 3:26 eles começam a comparar o ministério de Jesus e de João, falando a João que Jesus batizava mais do que ele. e então joão responde João 3:30 diz: "É necessário que ele cresça e que eu diminua"</p></article>
+
+      <article class="card"><div class="card-head"><div class="number">04</div><h3>O caminho por Samaria</h3></div><p>E ao saber disso Jesus inicia a ida de Judeia para a Galileia e nesse percurso passa por Samaria.
+
+4:4 é um ponto interessante pois sabendo que era território inimigo ainda é dito que ERA NECESSÁRIO passar ali, e porque? 
+Porque Jesus se movimentava  profeticamente,</p></article>
+
+      <article class="card"><div class="card-head"><div class="number">05</div><h3>O poço</h3></div><p>Curiosidade 4:6 Alguns patriarcas encontraram suas esposas em um poço, como Isaque (gn 24:17), Jacó (gn 29:10), Moisés (ex 2:16-21)
+
+e porque esse detalhe é importante? Porque essa samaritana representa a Noiva de Cristo, A igreja
+Pois samaritanos eram a mistura de israel e gentios, em efésios diz que o muro que separava esse povo caiu e jesus levanta um novo homem  (em contexto evangelistico podemos levar sobre jesus que derrubou barreiras e prega o evangelho independente de nação, etnia, e passado)
+
+Jesus encontra sua noiva, nessa representação  assim como os patriarcas</p></article>
+
+      <article class="card"><div class="card-head"><div class="number">06</div><h3>Água viva</h3></div><p>4:10 Água viva, a tradução imediata dela é água corrente, que faz referência ao poço que eles estão que é uma água parada. Isso é uma referência usada por ele para o contexto da cena porém ele ali está falando do espírito santo
+
+10:11 A samaritana imaginando que ele ainda fala de agua física lhe retruca com uma pergunta sobre jacó e jesus a respondeu a levando a desejar sobre essa água 
+
+E tomar essa água viva é uma referência a receber o espírito santo, e aquele que recebe o espírito santo recebe satisfação em Deus e aplicando isso ao contexto evangelistico, muitas vezes encontramos pessoas por aí que relatam se sentirem vazias e insatisfeitas e podemos falar sobre a satisfação que apenas o espírito santo concede e preenche os espaços inalcançáveis pelo homem e medicina.
+E não apenas isso ao receber o espirito santo temos uma fonte interna que sacia outras pessoas, logo não precisamos de coisas externas para saciar mas de algo que já está interno</p></article>
+
+      <article class="card"><div class="card-head"><div class="number">07</div><h3>Palavra de conhecimento</h3></div><p>4:17 Jesus aqui dá uma palavra de conhecimento, que é falar algo atual sobre a vida da pessoa e o espírito santo durante os evangelismos pode nos usar dessa forma também, pois é um dom que ele nos concede 
+*devemos ter cautela e plena certeza e comunhão para não confundir a voz do espírito santo com nossa própria cabeça</p></article>
+
+      <article class="card"><div class="card-head"><div class="number">08</div><h3>Adoração</h3></div><p>4:20 a mulher indiretamente pergunta a jesus onde devemos adorar?
+Pois isso era uma das questões que dificultavam os samaritanos a adorarem e Jesus a responde no 4;21 e ainda introduz que não é onde devemos adorar mas sim A QUEM devemos adorar e como devemos adorar 4:23 (em espírito e em verdade)
+
+A verdadeira adoração é uma ação do espírito santo e da palavra em nós, em espírito e em verdade</p></article>
+
+      <article class="card"><div class="card-head"><div class="number">09</div><h3>A revelação</h3></div><p>4:26 Aqui é a primeira vez que ele se revela! A uma mulher samaritana </p></article>
+
+      <article class="card"><div class="card-head"><div class="number">10</div><h3>Transformação</h3></div><p>4:28-29 a mulher larga aquilo que antes era seu objetivo e sua vergonha (pois ela tinha que buscar água separado das demais mulheres) e sai correndo com seu novo objetivo e alegria, anunciar o Cristo aos demais
+Quando temos um encontro com Jesus, nós abandonamos nossas formas humanas de saciar a sede, encontrar a Cristo nos faz abandonar tudo aquilo que antes nós usávamos para preencher algo, podemos evangelizar através disso para pessoas que dizem não terem força para largar tal vida ou vício.</p></article>
+
+      <article class="card"><div class="card-head"><div class="number">11</div><h3>Propósito</h3></div><p>4:34 viver o propósito de Deus na nossa vida nos alimenta e nos dá vida 
+O que Jesus te chamou para fazer? O que você faz que te faz queimar o coração e se sentir mais vivo </p></article>
+
+      <article class="card"><div class="card-head"><div class="number">12</div><h3>Os campos</h3></div><p>4:35 Jesus os convida a levantar os olhos e ao levantar os olhos eles veriam os samaritanos chegando! Vejam os campos! Eles estão maduros para a colheita </p></article>
+
+      <article class="card"><div class="card-head"><div class="number">13</div><h3>Semear e colher</h3></div><p>4:37 tem dois trabalhos aqui
+trabalho de semear, que não vê o resultado (as vezes nosso trabalho evangelistico será assim) 
+Trabalho de colher, que às vezes você não viu o processo (os discípulos não viram Jesus evangelizar a mulher)</p></article>
+
+      <article class="card"><div class="card-head"><div class="number">14</div><h3>Testemunho</h3></div><p>4:39 Muitos samaritanos daquela cidade creram nele por causa do seguinte testemunho dado pela mulher: “Ele me disse tudo o que tenho feito As vezes ficamos em dúvida do que pregar ou falar mas o testemunho é uma forma de anunciar a Cristo! 
+O que Jesus fez em sua vida, da onde ele te tirou e onde você está agora</p></article>
+
+      <article class="card"><div class="card-head"><div class="number">15</div><h3>Evangelismo</h3></div><p>4:42 Evangelismo - é levar as pessoas até Jesus e nos tornarmos inúteis, pois algumas coisas dependem de nós como pregar a palavra mas após isso o trabalho é do espírito santo, não devemos tentar agir no lugar dele, pois durante todo o texto o espírito santo agiu e ele é o único que pode quebrantar e salvar, o único que convence o homem de seus pecados </p></article>
+    </div>
+  </section>
+
+  <section class="water">
+    <div class="water-content">
+      <div class="drop">⌁</div>
+      <small>Água viva</small>
+      <p>A sede que parecia expor vergonha se torna o lugar onde Cristo revela graça, propósito e testemunho.</p>
+    </div>
+  </section>
+
+  <section class="video">
+    <div class="video-box">
+      <div>
+        <h2>Cena de The Chosen</h2>
+      </div>
+      <a class="btn" href="https://vt.tiktok.com/ZS9g8KEAM/" target="_blank">Abrir vídeo</a>
+    </div>
+  </section>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.18 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
